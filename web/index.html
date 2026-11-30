@@ -52,10 +52,14 @@
 
       // megaman.width sizes the game window to fill #display (height is 0.905 x width);
       // megaman.audio points the music at the audio folder published next to the jar.
-      await cheerpjInit({ version: 8, javaProperties: ["megaman.width=600", "megaman.audio=/app/audio"] });
+      // CheerpJ mounts the domain root at /app/, and Pages serves this page from
+      // /<repo>/, so resolve files against the page URL.
+      const app = (file) => "/app" + new URL(file, location.href).pathname;
+
+      await cheerpjInit({ version: 8, javaProperties: ["megaman.width=600", `megaman.audio=${app("audio")}`] });
       cheerpjCreateDisplay(-1, -1, display);
       // Esc and "No" on the play-again dialog call System.exit, which ends the JVM.
-      await cheerpjRunJar("/app/megaman.jar");
+      await cheerpjRunJar(app("megaman.jar"));
       display.hidden = true;
       again.hidden = false;
     </script>
