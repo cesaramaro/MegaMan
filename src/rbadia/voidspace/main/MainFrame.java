@@ -5,7 +5,6 @@ import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
-import java.awt.Rectangle;
 
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -98,13 +97,12 @@ public class MainFrame extends JFrame {
 
 	private void initialize() {
 		Dimension dim = this.getToolkit().getScreenSize();
-		this.setSize((dim.width/2), (int)((dim.width/2)*(0.905)));
+		// Half the screen width by default; the web build passes a fixed width.
+		int width = Integer.getInteger("megaman.width", dim.width/2);
+		this.setSize(width, (int)(width*(0.905)));
 		this.setTitle("Mega Man");
-		this.setFontSize((int)((dim.width/2)*(0.905)*0.0225));
-		Rectangle bounds = this.getBounds();
-		this.setLocation(
-			(dim.width - bounds.width) / 2,
-			(dim.height - bounds.height) / 2);
+		this.setFontSize((int)(width*(0.905)*0.0225));
+		this.setLocationRelativeTo(null);
 	}
 
 	/**

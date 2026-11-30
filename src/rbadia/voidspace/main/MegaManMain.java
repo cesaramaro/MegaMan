@@ -39,7 +39,7 @@ public class MegaManMain {
 		GraphicsManager graphicsMan = new GraphicsManager(); // Draws all graphics for game objects
 		SoundManager soundMan = new SoundManager();			// Loads and plays all sounds during the game
 
-		audioFile = new File("audio/menuScreen.wav");
+		audioFile = audio("menuScreen.wav");
 		try {
 			audioStream = AudioSystem.getAudioInputStream(audioFile);
 		} catch (UnsupportedAudioFileException e) {
@@ -90,6 +90,14 @@ public class MegaManMain {
 		System.exit(0);
 	}
 	
+	/**
+	 * Returns a music file from the audio folder, which is "audio" in the working
+	 * directory unless the megaman.audio property points somewhere else.
+	 */
+	public static File audio(String name) {
+		return new File(System.getProperty("megaman.audio", "audio"), name);
+	}
+
 	public static void startInitialMusic() throws InterruptedException, IOException {
 		// Music 
 		// allows music to be played while playing

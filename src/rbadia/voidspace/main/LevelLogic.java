@@ -84,7 +84,7 @@ public class LevelLogic {
 
 		//Change music back to menu screen music
 		MegaManMain.audioClip.close();
-		MegaManMain.audioFile = new File("audio/menuScreen.wav");
+		MegaManMain.audioFile = MegaManMain.audio("menuScreen.wav");
 		try {
 			MegaManMain.audioStream = AudioSystem.getAudioInputStream(MegaManMain.audioFile);
 			MegaManMain.audioClip.open(MegaManMain.audioStream);
@@ -121,7 +121,7 @@ public class LevelLogic {
 
 		//Change music back to menu screen music
 		MegaManMain.audioClip.close();
-		MegaManMain.audioFile = new File("audio/menuScreen.wav");
+		MegaManMain.audioFile = MegaManMain.audio("menuScreen.wav");
 		try {
 			MegaManMain.audioStream = AudioSystem.getAudioInputStream(MegaManMain.audioFile);
 			MegaManMain.audioClip.open(MegaManMain.audioStream);
