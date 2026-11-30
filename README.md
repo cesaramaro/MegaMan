@@ -1,4 +1,8 @@
 # Project 2 - Definitely Not Megaman
+
+**[Play it in your browser](https://cesaramaro.github.io/MegaMan/)**, the original Java Swing code running with [CheerpJ](https://cheerpj.com).
+
+![MegaMan in level 1, jumping above the brick floor with an asteroid falling](docs/screenshot.png)
 	This is a simplified version of MegaMan with 5 levels, the last being a boss level. 
 	The goal is to destroy at least 3 asteroids per level and at the end kill the boss, which as 6 lives.	
 
