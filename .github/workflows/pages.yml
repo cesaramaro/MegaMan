@@ -32,7 +32,9 @@ jobs:
           javac --release 8 -encoding UTF-8 -nowarn -d build/classes $(find src -name '*.java')
           (cd src && find . -type f \( -name '*.png' -o -name '*.wav' \) -exec cp --parents {} ../build/classes/ \;)
           jar --create --file site/megaman.jar --main-class rbadia.voidspace.main.MegaManMain -C build/classes .
-          cp -r audio site/
+          # Only the tracks the game plays; audio/BossBattle.wav (24 MB) is unused.
+          mkdir -p site/audio
+          cp audio/menuScreen.wav audio/mainGame.wav site/audio/
           cp web/index.html site/
       - uses: actions/upload-pages-artifact@v3
         with:
